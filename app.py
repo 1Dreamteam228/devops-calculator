@@ -7,7 +7,7 @@ from flask import Flask, render_template, request
 
 from calculator.engine import create_calculator
 
-TITLE = "Веб-калькулятор"
+TITLE = "Калькулятор DevOps"
 
 app = Flask(__name__)
 calculator = create_calculator()
