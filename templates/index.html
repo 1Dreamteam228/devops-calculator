@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; max-width: 520px; margin: 60px auto; padding: 0 16px; color: #1c2733; }
+    form { display: flex; flex-wrap: wrap; gap: 8px; }
+    input, select, button { font-size: 18px; padding: 8px 10px; }
+    input { width: 130px; }
+    .result { font-size: 24px; margin-top: 24px; }
+    .error { color: #b3261e; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <h1>{{ title }}</h1>
+  <form method="get">
+    <input name="a" value="{{ a }}" aria-label="Перше число" required>
+    <select name="op" aria-label="Операція">
+      {% for symbol in symbols %}
+      <option value="{{ symbol }}" {% if symbol == op %}selected{% endif %}>{{ symbol }}</option>
+      {% endfor %}
+    </select>
+    <input name="b" value="{{ b }}" aria-label="Друге число" required>
+    <button type="submit">=</button>
+  </form>
+  {% if result is not none %}<p class="result">Результат: {{ result }}</p>{% endif %}
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+</body>
+</html>
