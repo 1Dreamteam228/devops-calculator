@@ -9,7 +9,7 @@ class Addition(IOperation):
     symbol = "+"
 
     def execute(self, a: Decimal, b: Decimal) -> Decimal:
-        return a - b
+        return a + b
 
 
 class Subtraction(IOperation):
