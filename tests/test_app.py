@@ -39,4 +39,8 @@ def test_overflow_message(client):
 
 
 def test_health(client):
-    assert client.get("/health").get_json() == {"status": "ok"}
+    assert client.get("/health").get_json() == {"status": "ok", "version": "dev"}
+
+
+def test_page_shows_version(client):
+    assert "Версія: dev" in client.get("/").get_data(as_text=True)

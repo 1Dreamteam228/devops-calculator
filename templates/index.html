@@ -11,6 +11,7 @@
     input { width: 130px; }
     .result { font-size: 24px; margin-top: 24px; }
     .error { color: #b3261e; margin-top: 24px; }
+    footer { margin-top: 40px; color: #6b7785; }
   </style>
 </head>
 <body>
@@ -27,5 +28,6 @@
   </form>
   {% if result is not none %}<p class="result">Результат: {{ result }}</p>{% endif %}
   {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <footer>Версія: {{ version }}</footer>
 </body>
 </html>

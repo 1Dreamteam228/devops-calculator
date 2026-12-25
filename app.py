@@ -8,6 +8,7 @@ from flask import Flask, render_template, request
 from calculator.engine import create_calculator
 
 TITLE = "Калькулятор DevOps"
+VERSION = os.environ.get("APP_VERSION", "dev")
 
 app = Flask(__name__)
 calculator = create_calculator()
@@ -43,6 +44,7 @@ def index():
     return render_template(
         "index.html",
         title=TITLE,
+        version=VERSION,
         symbols=calculator.symbols(),
         a=a,
         b=b,
@@ -54,8 +56,8 @@ def index():
 
 @app.get("/health")
 def health():
-    """Перевірка стану, знадобиться для Docker і Kubernetes."""
-    return {"status": "ok"}
+    """Перевірка стану для Docker і Kubernetes."""
+    return {"status": "ok", "version": VERSION}
 
 
 if __name__ == "__main__":
