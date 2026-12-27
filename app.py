@@ -7,7 +7,7 @@ from flask import Flask, render_template, request
 
 from calculator.engine import create_calculator
 
-TITLE = "Калькулятор DevOps"
+TITLE = "Калькулятор DevOps + Argo CD"
 VERSION = os.environ.get("APP_VERSION", "dev")
 
 app = Flask(__name__)
